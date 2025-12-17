@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Microloan Approval System</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <h2>Microloan Approval System</h2>
+
+    <form method="post" action="/submit">
+        <input type="number" name="income" placeholder="Income" required>
+        <input type="number" name="age" placeholder="Age" required>
+        <input type="number" name="employment_years" placeholder="Employment Years" required>
+        <input type="number" name="loan_amount" placeholder="Loan Amount" required>
+        <select name="credit_history">
+            <option value="1">Good Credit</option>
+            <option value="0">Bad Credit</option>
+        </select>
+        <button type="submit">Check Eligibility</button>
+    </form>
+
+    {% if result %}
+        <h3>Decision: {{ result }}</h3>
+        <h4>Approval Probability: {{ probability }}</h4>
+    {% endif %}
+</body>
+</html>
